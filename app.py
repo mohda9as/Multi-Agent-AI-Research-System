@@ -286,6 +286,12 @@ details summary {
     margin-top: 3rem;
     letter-spacing: 0.08em;
 }
+.stTextInput input,.stTextInput [data-baseweb]{background:#1c1c24 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;caret-color:#ff8c32 !important}
+.stTextInput input::placeholder{color:#8a847a !important;-webkit-text-fill-color:#8a847a !important}
+.stTextInput input,.stTextInput [data-baseweb]{background:#1c1c24 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;caret-color:#ff8c32 !important}
+.stTextInput input::placeholder{color:#8a847a !important;-webkit-text-fill-color:#8a847a !important}
+.stTextInput input,.stTextInput [data-baseweb]{background:#1c1c24 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;caret-color:#ff8c32 !important}
+.stTextInput input::placeholder{color:#8a847a !important;-webkit-text-fill-color:#8a847a !important}
 </style>
 """, unsafe_allow_html=True)
 
@@ -323,8 +329,7 @@ st.markdown("""
     <div class="hero-eyebrow">Multi-Agent AI System</div>
     <h1>Research<span>Mind</span></h1>
     <p class="hero-sub">
-        Four specialized AI agents collaborate — searching, scraping, writing,
-        and critiquing — to deliver a polished research report on any topic.
+        Four specialized AI agents collaborate — searching, scraping, writing, and critiquing, to deliver a polished research report on any topic.
     </p>
 </div>
 <div class="divider"></div>
@@ -335,7 +340,6 @@ st.markdown("""
 col_input, col_spacer, col_pipeline = st.columns([5, 0.5, 4])
 
 with col_input:
-    st.markdown('<div class="input-card">', unsafe_allow_html=True)
     topic = st.text_input(
         "Research Topic",
         placeholder="e.g. Quantum computing breakthroughs in 2025",
@@ -343,7 +347,6 @@ with col_input:
         label_visibility="visible",
     )
     run_btn = st.button("⚡  Run Research Pipeline", use_container_width=True)
-    st.markdown('</div>', unsafe_allow_html=True)
 
     # Example chips
     st.markdown("""
@@ -364,7 +367,6 @@ with col_input:
             cursor:default;
         ">{ex}</span>
         """, unsafe_allow_html=True)
-    st.markdown("</div>", unsafe_allow_html=True)
 
 with col_pipeline:
     st.markdown('<div class="section-heading">Pipeline</div>', unsafe_allow_html=True)
@@ -480,7 +482,6 @@ if r:
             <div class="panel-label orange">📝 Final Research Report</div>
         """, unsafe_allow_html=True)
         st.markdown(r["writer"])   # render markdown natively
-        st.markdown("</div>", unsafe_allow_html=True)
 
         # Download
         st.download_button(
@@ -497,8 +498,11 @@ if r:
             <div class="panel-label green">🧐 Critic Feedback</div>
         """, unsafe_allow_html=True)
         st.markdown(r["critic"])
-        st.markdown("</div>", unsafe_allow_html=True)
 
+
+if "critic" in r:
+    from followup import show_followup
+    show_followup(r["writer"])
 
 # ── Footer ────────────────────────────────────────────────────────────────────
 st.markdown("""
