@@ -2,7 +2,7 @@ import streamlit as st
 from agents import llm
 
 def show_followup(report):
-    st.subheader("Follow-up questions")
+    st.subheader("Follow up questions")
     key = str(hash(report))
     if st.button("Suggest questions"):
         st.session_state["s" + key] = llm.invoke(
