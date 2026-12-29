@@ -6,7 +6,7 @@ def show_followup(report):
     key = str(hash(report))
     if st.button("Suggest questions"):
         st.session_state["s" + key] = llm.invoke(
-            "Suggest 3 short follow-up questions on this report:\n\n" + report).content
+            "Suggest 3 short questions that this report clearly answers. Use only facts stated in it and do not assume anything. Report:\n\n" + report).content
     st.markdown(st.session_state.get("s" + key, ""))
 
     q = st.text_input("Ask about this report", key="q" + key)
